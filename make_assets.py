@@ -51,112 +51,105 @@ fig.tight_layout(); fig.savefig(A+'hero_subwatershed_map.svg',format='svg'); plt
 
 # --- Workflow (detailed; shared with notebook workflow_diagram) ---
 def draw_workflow_diagram():
-    """Detailed automated GIS + ML workflow: inputs -> processing stages
-    (with parameters) -> intermediate/final products, tagged by objective."""
+    """Automated GIS + ML workflow diagram (straight orthogonal arrows only)."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-
-    # phase colours: GIS preparation / sampling+evaluation / modelling / mapping
-    GIS, SAMP, ML, MAP = '#3C5488', '#00A087', '#C0392B', '#1E7A34'
-    fig, ax = plt.subplots(figsize=(14, 9.2))
+    NAVY, TEAL, GREY = '#173A5E', '#0E7C7B', '#5B7183'
+    fig, ax = plt.subplots(figsize=(14, 9))
     fig.patch.set_facecolor('white'); ax.set_facecolor('white')
-    ax.set_xlim(0, 140); ax.set_ylim(0, 92); ax.axis('off')
-
-    ax.text(70, 90.2, 'Automated GIS + machine-learning workflow — Cedar River Basin flood susceptibility',
-            ha='center', va='center', fontsize=14.5, weight='bold', color='#111111')
-    ax.text(70, 87.6, 'Single Colab notebook, Run All  ·  nine GIS conditioning factors (no precipitation variable)  ·  fixed settings, no tuning search',
-            ha='center', va='center', fontsize=10, color='#444444')
-
-    # lane headers
-    for x, w, t in [(2, 30, 'INPUTS  (Drive: Caglar_SEES/INPUT)'),
-                    (38, 58, 'PROCESSING  —  notebook functions, in run order'),
-                    (102, 36, 'PRODUCTS  (Drive: Caglar_SEES/OUTPUT)')]:
-        ax.add_patch(FancyBboxPatch((x, 84.2), w, 2.6, boxstyle='round,pad=0.15,rounding_size=0.5',
-                                    fc='#111111', ec='none'))
-        ax.text(x + w/2, 85.5, t, ha='center', va='center', fontsize=9.5, weight='bold', color='white')
-
-    def box(x, y, w, h, title, body, edge, title_size=10, body_size=8.6, fc='white'):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.15,rounding_size=0.7',
-                                    fc=fc, ec=edge, lw=1.6))
-        ax.text(x + w/2, y + h - 1.7, title, ha='center', va='center',
-                fontsize=title_size, weight='bold', color=edge)
-        ax.text(x + w/2, y + (h - 3.4)/2, body, ha='center', va='center',
-                fontsize=body_size, color='#222222', linespacing=1.45)
-
-    def arrow(x1, y1, x2, y2, rad=0.0):
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='->', mutation_scale=15,
-                                     color='#333333', lw=1.5, shrinkA=2, shrinkB=2,
-                                     connectionstyle=f'arc3,rad={rad}'))
-
-    # ---- input boxes (left lane) ----
-    box(2, 70, 30, 12.5, 'Nine GIS conditioning factors',
-        '10 aligned rasters, 30 m, EPSG:32615\n8,643 × 9,950 cells · 22,517,332 valid\nelevation · slope · aspect (N/E) · curvature\nTWI · NDVI · dist. river / drainage / roads', GIS)
-    box(2, 55, 30, 12.5, 'Sentinel-1 flood inventory',
-        'Observed labels, 3 events\nSep 2016 · Sep 2018 · Mar 2019\n3,127 flood / 7,414 non-flood\n10,541 locations (reused)', SAMP)
-    box(2, 40, 30, 12.5, 'Basin + subwatersheds',
-        'WBD HUC8 polygons (6 units)\nUpper / Middle / Lower Cedar\nShell Rock · Winnebago · West Fork', GIS)
-    box(2, 25, 30, 12.5, 'Fixed run configuration',
-        'seed 42 · 25 km blocks · 5 folds\nLightGBM: 400 trees, lr 0.05, 31 leaves\nthreshold rule: Youden J (out-of-fold)\nmetric: ROC-AUC (stated in advance)', ML)
-
-    # ---- processing stages (centre lane), matching README steps 1-7 ----
-    stages = [
-        (73.5, '1 · Audit the inputs — prepare_predictors()  [Objective 1]',
-         'dimensions, cell size, valid cells, value ranges for every raster;\nSpearman predictor correlations before any modelling', GIS),
-        (64.0, '2 · Sample the inventory — build_samples()',
-         'extract the nine factors at 10,541 labelled locations\n(10,540 modelled; 1 point falls on nodata)', SAMP),
-        (54.5, '3 · Split by space, not by chance',
-         '25 km spatial blocks → 52 blocks assigned to 5 folds\ntraining and test locations geographically separated', SAMP),
-        (45.0, '4 · Train four models, identical folds — train_evaluate()  [Obj. 2]',
-         'LightGBM (400 trees, lr 0.05, 31 leaves, fixed) vs logistic regression\nvs frequency-ratio GIS index vs null / majority baseline', ML),
-        (35.5, '5 · Evaluate out-of-fold',
-         'ROC-AUC · average precision · precision / recall / F1 · confusion matrix\nYouden-J threshold t* = 0.077 · 50 km block-size sensitivity check', ML),
-        (26.0, '6 · Predict the basin — predict_map()  [Objective 3]',
-         'trained LightGBM applied tile by tile to 22.5 million cells\n30 m susceptibility score (0–1) + classified raster', MAP),
-        (16.5, '7 · Summarise by subwatershed — summarize()',
-         'mean score and % of area above threshold for each HUC8 unit\nmap figure + GEE app script for hosting the raster', MAP),
+    ax.set_xlim(0, 140); ax.set_ylim(0, 90); ax.axis('off')
+    ax.text(70, 88.3, 'Automated GIS + Machine-Learning Workflow', ha='center', va='center',
+            fontsize=19, weight='bold', color=NAVY)
+    ax.text(70, 85.4, 'Cedar River Basin flood susceptibility  ·  LightGBM  ·  nine GIS factors, no precipitation variable',
+            ha='center', va='center', fontsize=10.5, color='#5B7183')
+    for x, w, t, c in [(4, 34, 'INPUTS', NAVY), (52, 48, 'PROCESSING STAGES', TEAL), (106, 30, 'PRODUCTS', GREY)]:
+        ax.text(x + w/2, 82.6, t, ha='center', va='center', fontsize=11, weight='bold', color=c)
+        ax.plot([x+1, x+w-1], [81.4, 81.4], color=c, lw=1.4)
+    def box(x, y, w, h, title, body, head, fc):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.12,rounding_size=0.8',
+                                    fc=fc, ec=head, lw=1.4))
+        ax.add_patch(FancyBboxPatch((x, y+h-3.6), w, 3.6, boxstyle='round,pad=0.12,rounding_size=0.8',
+                                    fc=head, ec=head, lw=1.4))
+        ax.add_patch(plt.Rectangle((x, y+h-3.6), w, 1.2, fc=head, ec='none'))
+        ax.text(x+w/2, y+h-1.8, title, ha='center', va='center', fontsize=9.5, weight='bold', color='white')
+        ax.text(x+w/2, y+(h-3.6)/2, body, ha='center', va='center', fontsize=8.4, color='#222222', linespacing=1.5)
+    def arrow(points):
+        for (x1, y1), (x2, y2) in zip(points[:-1], points[1:]):
+            last = (x2, y2) == points[-1]
+            if last:
+                ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='->', mutation_scale=16,
+                                             color='#333333', lw=1.5, shrinkA=0, shrinkB=1))
+            else:
+                ax.plot([x1, x2], [y1, y2], color='#333333', lw=1.5, solid_capstyle='round')
+    inputs = [
+        (66, 'GIS FACTOR STACK', 'Elevation · slope · aspect
+curvature · TWI · NDVI
+distance to river / drainage / roads
+10 rasters · 30 m · EPSG:32615'),
+        (51, 'FLOOD INVENTORY', 'Sentinel-1 observed flooding
+3,127 flood points
+7,414 non-flood points
+Sep 2016 · Sep 2018 · Mar 2019'),
+        (36, 'BASIN BOUNDARIES', 'Watershed Boundary Dataset
+6 HUC8 subwatersheds
+Cedar River Basin'),
+        (21, 'RUN CONFIGURATION', 'Seed 42 · fixed settings
+25 km spatial blocks
+50 km sensitivity check'),
     ]
-    for y, title, body, c in stages:
-        box(38, y, 58, 8.2, title, body, c, title_size=10.2, body_size=8.8)
-    for i in range(len(stages) - 1):
-        arrow(67, stages[i][0], 67, stages[i+1][0] + 8.2)
-
-    # input -> stage arrows
-    arrow(32, 76, 38, 77.5)          # factors -> audit
-    arrow(32, 61, 38, 68)            # inventory -> sample
-    arrow(8, 40, 44, 16.5, rad=0.32)  # HUC8 -> summarise (routed below)
-    arrow(32, 35, 38, 47, rad=-0.12)   # config -> train
-
-    # ---- product boxes (right lane) ----
-    box(102, 70, 36, 12.5, 'Audit products',
-        'raster_audit.csv\npredictor_preview.png\npredictor_correlations_*.csv / heatmap', GIS, fc='#F2F5FA')
-    box(102, 55, 36, 12.5, 'Sample + fold table',
-        'samples_with_predictors.csv\n10,540 rows × nine factors\nblock + fold assignment per point', SAMP, fc='#EFF8F5')
-    box(102, 40, 36, 12.5, 'Evaluation products',
-        'model_metrics_spatial_cv.csv · ROC curves\nconfusion_matrix.csv / .png\npermutation_importance.csv · sensitivity', ML, fc='#FDF1EF')
-    box(102, 25, 36, 12.5, 'Susceptibility map',
-        'flood_susceptibility_lightgbm.tif\nsingle-band float32, 30 m, EPSG:32615\n+ classified GeoTIFF (GEE-ready)', MAP, fc='#EFF7F0')
-    box(102, 10, 36, 12.5, 'Summary + hosting',
-        'subwatershed_summary.csv\nsusceptibility_and_inventory_map.png\ngee_app.js (host in Google Earth Engine)', MAP, fc='#EFF7F0')
-
-    arrow(96, 77.5, 102, 76)
-    arrow(96, 68, 102, 61)
-    arrow(96, 44, 102, 46)
-    arrow(96, 30, 102, 31)
-    arrow(96, 20.5, 102, 16)
-
-    # legend (two rows, inside centre lane)
-    items=[(GIS,'GIS preparation'),(SAMP,'Sampling + spatial design'),
-           (ML,'Modelling + evaluation'),(MAP,'Mapping + summary')]
-    for i,(c,t) in enumerate(items):
-        lx=40+(i%2)*29; ly=12.6-(i//2)*3.4
-        ax.add_patch(FancyBboxPatch((lx,ly),3.0,2.0,boxstyle='round,pad=0.05,rounding_size=0.4',fc=c,ec='none'))
-        ax.text(lx+3.7,ly+1.0,t,va='center',fontsize=8.8,color='#222222')
-    ax.text(70, 7.5, 'Every figure and table is regenerated by code in the notebook — no figure files are loaded from Drive.',
-            ha='center', fontsize=9.5, style='italic', color='#444444')
-    ax.text(70, 4.6, 'Reused: Sentinel-1 inventory, aligned factor stack, HUC8 boundaries.   Produced here: evaluation design, four models, 30 m map, summaries.',
-            ha='center', fontsize=9.5, color='#444444')
+    for y, t, b in inputs:
+        box(4, y, 34, 13.5, t, b, NAVY, '#EAF0F6')
+    stages = [
+        ('1   AUDIT RASTER STACK', 'Dimensions · valid cells · missing values
+range and alignment check'),
+        ('2   SAMPLE PREDICTORS', 'Extract factor values at
+flood / non-flood points'),
+        ('3   SPATIAL BLOCK SPLIT', '25 km blocks · 52 blocks · 5 folds
+held-out areas, seed 42'),
+        ('4   TRAIN MODELS', 'LightGBM: 400 trees · lr 0.05 · 31 leaves
+logistic · frequency-ratio · null baselines'),
+        ('5   EVALUATE', 'ROC-AUC · average precision · F1
+confusion matrix · Youden threshold 0.077'),
+        ('6   PREDICT BASIN MAP', 'Apply LightGBM to 22.5 million cells
+susceptibility score 0–1'),
+        ('7   SUMMARISE + PUBLISH', 'HUC8 summary · figures and tables
+Google Earth Engine app'),
+    ]
+    ys = []
+    for i, (t, b) in enumerate(stages):
+        y = 70.5 - i*9.3; ys.append(y)
+        box(52, y, 48, 8.3, t, b, TEAL, '#E6F2F2')
+    for i in range(6):
+        arrow([(76, ys[i]), (76, ys[i+1]+8.3)])
+    products = ['raster_audit.csv
+predictor snapshots', 'sample table
+10,541 points',
+                'fold assignment
+spatial blocks', 'trained models
+fixed configuration',
+                'metrics · confusion matrix
+permutation importance', 'GEE-ready GeoTIFF
+classified raster',
+                'subwatershed summary
+README + notebook']
+    for y, b in zip(ys, products):
+        box(106, y, 30, 8.3, 'OUTPUT', b, GREY, '#EEF1F3')
+        arrow([(100, y+4.15), (106, y+4.15)])
+    # straight orthogonal input arrows
+    arrow([(38, 72.5), (45, 72.5), (45, ys[0]+4.15), (52, ys[0]+4.15)])
+    arrow([(38, 57.5), (45, 57.5), (45, ys[1]+4.15), (52, ys[1]+4.15)])
+    arrow([(38, 42.5), (48.5, 42.5), (48.5, ys[6]+4.15), (52, ys[6]+4.15)])
+    arrow([(38, 27.5), (46.8, 27.5), (46.8, ys[3]+4.15), (52, ys[3]+4.15)])
+    ax.text(21, 17.5, 'Reused inputs are documented
+in the INPUT folder.', ha='center', va='center',
+            fontsize=8.4, style='italic', color='#5B7183')
+    ax.text(70, 7.2, 'All steps run from one Colab notebook. Figures are generated by code in the notebook; INPUT data are read from Drive.',
+            ha='center', fontsize=9, style='italic', color='#5B7183')
+    ax.text(70, 4.2, 'Objective 1: automated workflow   •   Objective 2: spatial evaluation   •   Objective 3: susceptibility map and subwatershed summary',
+            ha='center', fontsize=9, weight='bold', color=NAVY)
     fig.tight_layout()
     return fig
+
 fig=draw_workflow_diagram(); fig.savefig(A+'workflow.svg',format='svg'); plt.close(fig)
 
 # --- Metrics bars ---
