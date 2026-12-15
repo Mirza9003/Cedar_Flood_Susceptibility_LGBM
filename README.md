@@ -72,7 +72,8 @@ the model has never seen?
 I reused the Sentinel-1 flood inventory from my own research: **3,127 observed flood locations
 and 7,414 non-flood locations** from three events (September 2016, September 2018, March 2019).
 On top of that inventory I trained a **Light Gradient Boosting Machine (LightGBM)** model on
-nine flood-conditioning factors, evaluated it with **spatial block cross-validation** rather
+nine GIS flood-conditioning factors — **no precipitation variable is used in this
+project** — evaluated it with **spatial block cross-validation** rather
 than a random split, and compared it against three baselines: logistic regression, a classical
 frequency-ratio GIS index, and a null (majority-class) model.
 
@@ -106,7 +107,7 @@ Comparison metric stated in advance: Receiver Operating Characteristic Area Unde
 </p>
 
 <p align="center">
-  <sub>One notebook, Run All: input audit → sampling → spatial-block evaluation → tiled 30 m prediction → subwatershed summary.</sub>
+  <sub>Inputs (left) → seven processing stages with parameters (centre) → intermediate and final products (right), tagged by objective. One notebook, Run All.</sub>
 </p>
 
 1. **Audit the inputs** — dimensions, cell size, valid cells, and value ranges for every raster, before any modelling.
@@ -135,7 +136,10 @@ Mercator zone 15N), 8,643 × 9,950 cells, **22,517,332 valid basin cells**.
 
 ## Data Sources
 
-Nine flood-conditioning factors, stored as ten aligned rasters (aspect is split into
+Nine GIS flood-conditioning factors, stored as ten aligned rasters.
+**Precipitation is deliberately excluded**: this is a terrain/vegetation/proximity
+susceptibility workflow, not a rainfall study (rainfall products belong to my
+separate precipitation research, from which only the aligned factor stack is reused). (aspect is split into
 northness and eastness so the model never sees the 0°/360° discontinuity).
 These are the factors most consistently used in the flood susceptibility literature —
 terrain position and wetness, vegetation cover, and proximity to drainage and roads.
@@ -197,9 +201,9 @@ rate 0.05, 31 leaves — because this project is about the workflow, not a tunin
 **Threshold.** Scores are converted to a flood / non-flood call at the Youden-J threshold
 on out-of-fold predictions:
 
-\[
+$$
 J = \text{sensitivity} + \text{specificity} - 1, \qquad t^* = 0.077
-\]
+$$
 
 **Sensitivity check.** Repeating the evaluation with 50 km blocks (20 blocks, stricter
 separation) moves LightGBM ROC-AUC only from 0.913 to 0.906 — the conclusion is not an
