@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "block_size_m": 25000,
+  "n_folds": 5,
+  "sensitivity_block_sizes_m": [
+    25000,
+    50000
+  ],
+  "threshold_rule": "Youden J on out-of-fold predictions",
+  "lightgbm_params": {
+    "objective": "binary",
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "comparison_metric": "ROC-AUC primary; average precision secondary",
+  "software_versions": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2"
+  },
+  "started_utc": "2026-12-15T22:27:08.985162+00:00",
+  "threshold_youden": 0.07725734554646471,
+  "finished_utc": "2026-12-15T22:36:07.957993+00:00",
+  "runtime_seconds": 539.0,
+  "n_inventory": 10541,
+  "n_modelled_samples": 10540
+}

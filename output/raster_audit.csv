@@ -1,0 +1,11 @@
+factor,file,crs,width,height,cell_size_m,valid_cells,missing_pct_of_rectangle,min,median,max
+Elevation (m),01_elevation_m.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,149.5,315.7,446.8
+Slope (degrees),02_slope_deg.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,0.0,1.17,40.49
+Aspect northness cos(aspect),03_aspect_northness.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,-1.0,-0.09,1.0
+Aspect eastness sin(aspect),04_aspect_eastness.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,-1.0,-0.004,1.0
+Profile curvature (1/m),05_profile_curvature.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,-0.014,-0.0,0.0109
+Topographic Wetness Index,06_twi.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,3.71,8.23,26.68
+Normalized Difference Vegetation Index,07_ndvi.tif,EPSG:32615,8643,9950,30.0,22516545,73.817,-0.396,0.821,0.942
+Distance to river (m),08_distance_to_river_m.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,0.0,272.0,5730.0
+Distance to drainage (m),09_distance_to_drainage_m.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,0.0,1172.0,4927.0
+Distance to roads (m),10_distance_to_roads_m.tif,EPSG:32615,8643,9950,30.0,22517332,73.816,0.0,210.0,1683.0

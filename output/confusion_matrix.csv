@@ -1,0 +1,17 @@
+model,threshold,actual,predicted,count,row_pct
+lightgbm,0.07725734554646471,non-flood,non-flood,6103,82.33
+lightgbm,0.07725734554646471,non-flood,flood,1310,17.67
+lightgbm,0.07725734554646471,flood,non-flood,438,14.01
+lightgbm,0.07725734554646471,flood,flood,2689,85.99
+logistic,0.4374974767063082,non-flood,non-flood,5652,76.24
+logistic,0.4374974767063082,non-flood,flood,1761,23.76
+logistic,0.4374974767063082,flood,non-flood,446,14.26
+logistic,0.4374974767063082,flood,flood,2681,85.74
+frequency_ratio,0.47593078618845025,non-flood,non-flood,5926,79.94
+frequency_ratio,0.47593078618845025,non-flood,flood,1487,20.06
+frequency_ratio,0.47593078618845025,flood,non-flood,584,18.68
+frequency_ratio,0.47593078618845025,flood,flood,2543,81.32
+null_majority,0.5,non-flood,non-flood,7413,100.0
+null_majority,0.5,non-flood,flood,0,0.0
+null_majority,0.5,flood,non-flood,3127,100.0
+null_majority,0.5,flood,flood,0,0.0

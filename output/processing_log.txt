@@ -1,0 +1,20 @@
+SEES 3050 Cedar flood susceptibility workflow
+started_utc: 2026-12-15T22:27:08.985162+00:00
+input_dir: /home/hatch/workspace/proactivity/2026-12-15-caglar-sees-completion/Caglar_SEES/INPUT
+output_dir: /home/hatch/workspace/proactivity/2026-12-15-caglar-sees-completion/Caglar_SEES/OUTPUT
+seed: 42, block_size_m: 25000, n_folds: 5
+software_versions: {"python": "3.12.3", "platform": "Linux-7.0.0-57-generic-x86_64-with-glibc2.39", "numpy": "2.5.5", "pandas": "3.1.2", "rasterio": "1.5.2", "geopandas": "1.2.1", "scikit-learn": "1.9.1", "lightgbm": "4.7.0", "matplotlib": "3.11.2"}
+prepare_predictors: 24.8 s
+rasters audited: 10, valid basin cells: 22,517,332
+build_samples: 7.2 s
+inventory locations: 10,541, modelled samples: 10,540 (1 dropped, missing predictor), flood: 3,127, non-flood: 7,413, 25 km blocks: 52
+predictor_correlations: 0.7 s
+train_evaluate: 23.5 s
+headline LightGBM ROC-AUC (25 km): 0.9133, threshold (Youden): 0.0773
+block_size_sensitivity: 16.2 s
+predict_map: 454.2 s
+summarize: 11.8 s
+workflow_diagram: 0.4 s
+gee_app.js written (edit ASSET_ID line only)
+finished_utc: 2026-12-15T22:36:07.957993+00:00, total runtime: 539.0 s
+outputs: README_OUTPUT.md, block_size_sensitivity.csv, confusion_matrix.csv, confusion_matrix.png, flood_susceptibility_classified.tif, flood_susceptibility_lightgbm.tif, gee_app.js, lightgbm_model.txt, model_metrics_spatial_cv.csv, permutation_importance.csv, permutation_importance.png, predictor_correlations_heatmap.png, predictor_correlations_spearman.csv, predictor_preview.png, raster_audit.csv, roc_curves.png, run_config.json, samples_with_predictors.csv, subwatershed_summary.csv, susceptibility_and_inventory_map.png, workflow_diagram.png
