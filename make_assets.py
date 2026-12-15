@@ -104,20 +104,28 @@ ax.set_xlabel('% of area above susceptibility threshold (0.077)'); ax.set_xlim(0
 ax.set_title('Subwatershed susceptibility summary (HUC8)',weight='bold'); ax.spines[['top','right']].set_visible(False)
 fig.tight_layout(); fig.savefig(A+'subwatershed_bars.svg',format='svg'); plt.close(fig)
 
-# --- Predictor snapshots (coarse contourf, vector) ---
+# --- Predictor snapshots (north-up imshow with true extent/aspect; contourf flips rows) ---
 import rasterio
-files=[('01_elevation_m.tif','Elevation'),('02_slope_deg.tif','Slope'),('06_twi.tif','TWI'),('07_ndvi.tif','NDVI'),
-       ('08_distance_to_river_m.tif','Distance to river'),('09_distance_to_drainage_m.tif','Distance to drainage')]
-fig,axes=plt.subplots(2,3,figsize=(11,6.5))
-for ax,(fn,title) in zip(axes.ravel(),files):
+gj=json.load(open(INP+'basin_boundary.geojson'))
+def _rings(g):
+    polys=[g['coordinates']] if g['type']=='Polygon' else g['coordinates']
+    return [np.array(pp[0]) for pp in polys]
+boundary=[]
+for f in gj['features']: boundary+=_rings(f['geometry'])
+files=[('01_elevation_m.tif','Elevation',10),('02_slope_deg.tif','Slope',100),('06_twi.tif','TWI',100),
+       ('07_ndvi.tif','NDVI',1000),('08_distance_to_river_m.tif','Distance to river',1),('09_distance_to_drainage_m.tif','Distance to drainage',1)]
+fig,axes=plt.subplots(2,3,figsize=(11,8))
+for ax,(fn,title,scale) in zip(axes.ravel(),files):
     with rasterio.open(INP+fn) as ds:
-        a=ds.read(1,out_shape=(95,85)).astype(float)
-        scale=ds.tags().get('scale') or ds.scales[0]
-    a[a<=-32768]=np.nan
-    if scale and float(scale)!=1: a=a/float(scale)
+        a=ds.read(1,out_shape=(498,432)).astype(float); nd=ds.nodata
+        extent=[ds.bounds.left,ds.bounds.right,ds.bounds.bottom,ds.bounds.top]
+    a[a==nd]=np.nan; a/=scale
     lo,hi=np.nanpercentile(a,[2,98])
-    ax.contourf(np.clip(a,lo,hi),levels=10,cmap='viridis')
-    ax.set_title(title,weight='bold',fontsize=10); ax.axis('off')
-fig.suptitle('Predictor snapshots — aligned 30 m stack (8643 × 9950, EPSG:32615)',weight='bold',fontsize=13)
+    im=ax.imshow(np.clip(a,lo,hi),cmap='viridis',origin='upper',extent=extent,aspect='equal',interpolation='nearest')
+    ax.add_collection(PatchCollection([MplPoly(r[::10],closed=True) for r in boundary],facecolor='none',edgecolor='black',linewidth=0.8))
+    ax.set_xlim(extent[0],extent[1]); ax.set_ylim(extent[2],extent[3])
+    ax.set_title(title,weight='bold',fontsize=11); ax.axis('off')
+    fig.colorbar(im,ax=ax,shrink=0.75)
+fig.suptitle('Predictor snapshots \u2014 aligned 30 m stack (8643 \u00d7 9950, EPSG:32615, north up)',weight='bold',fontsize=13)
 fig.tight_layout(); fig.savefig(A+'predictor_snapshots.svg',format='svg'); plt.close(fig)
 print('done')
