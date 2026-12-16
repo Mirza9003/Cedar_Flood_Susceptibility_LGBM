@@ -6,8 +6,8 @@
 ### SEES 3050 Final Project — University of Iowa
 
 <p>
-  <a href="#google-earth-engine-app">
-    <img src="https://img.shields.io/badge/Launch-Live%20GEE%20App-2E7D32?style=for-the-badge&logo=googleearth&logoColor=white" alt="Live Google Earth Engine App — link to be added">
+  <a href="https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm">
+    <img src="https://img.shields.io/badge/Launch-Live%20GEE%20App-2E7D32?style=for-the-badge&logo=googleearth&logoColor=white" alt="Launch Live Google Earth Engine App">
   </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-1565C0?style=for-the-badge" alt="MIT License">
@@ -46,8 +46,8 @@ and maps relative flood susceptibility at 30 m — from satellite inventory to a
     0.736–1.000). Very low covers 79% of the basin; High and Very high together cover about 7%,
     concentrated in flat valley bottoms along drainage lines. Black lines are the basin and
     HUC8 subwatershed boundaries. This is a relative susceptibility score, not a flood
-    probability or depth. The full raster is in the Drive OUTPUT folder and will be hosted
-    as a Google Earth Engine app.
+    probability or depth. The full raster is in the Drive OUTPUT folder and is hosted
+    as a <a href="https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm">live Google Earth Engine app</a>.
   </sub>
 </p>
 
@@ -57,7 +57,7 @@ and maps relative flood susceptibility at 30 m — from satellite inventory to a
 
 | Resource | Link |
 |---|---|
-| **Live Google Earth Engine App** | Launch button above — link to be added after I publish the app |
+| **Live Google Earth Engine App** | [Launch the app](https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm) |
 | **Colab Notebook (Run All)** | [`notebook/SEES3050_Cedar_Flood_LightGBM.ipynb`](./notebook/SEES3050_Cedar_Flood_LightGBM.ipynb) |
 | **Input Dataset (Google Drive)** | [Caglar_SEES / INPUT](https://drive.google.com/drive/folders/14T781LqROhclf3pars3oPs3dE7HpR3y4) |
 | **Outputs (Google Drive)** | [Caglar_SEES / OUTPUT](https://drive.google.com/drive/folders/1q5oZLZS3siKUHG-TVm2Me7ytZrkB81aO) |
@@ -267,13 +267,13 @@ uint8 version for easy styling. Both are in the
 [Drive OUTPUT folder](https://drive.google.com/drive/folders/1q5oZLZS3siKUHG-TVm2Me7ytZrkB81aO) —
 rasters of this size do not belong in a Git repository.
 
-I will host the map myself as a GEE app. The ready-to-paste script is
+I host the map myself as a live GEE app: **[Launch the Cedar River Flood
+Susceptibility app](https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm)**. The ready-to-paste script is
 [`gee/gee_app.js`](./gee/gee_app.js): upload the GeoTIFF as an Earth Engine asset,
 replace the single `ASSET_ID` line, run, and publish. The app already includes the
 susceptibility layer, a toggleable at/above-threshold layer, legend, and an info panel.
 
-> **Live app link:** to be added here after publishing — the green launch button at the
-> top of this page will point to it.
+> **Live app:** [https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm](https://ee-phdstudentuiowa.projects.earthengine.app/view/floodcedarlgbm)
 
 ---
 
